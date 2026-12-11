@@ -413,7 +413,7 @@ menu_about(GtkWidget *w, gpointer data)
     gtk_about_dialog_set_version(GTK_ABOUT_DIALOG(dlg), SCM_VERSION);
     gtk_about_dialog_set_comments(
         GTK_ABOUT_DIALOG(dlg),
-        _("ScienceLinux 的音频播放器。基于 GTK3 与 GStreamer 编写，"
+        _("音频播放器。基于 GTK3 与 GStreamer 编写，"
           "支持播放列表、媒体库、MPRIS2 与桌面通知。"));
     gtk_about_dialog_set_authors(GTK_ABOUT_DIALOG(dlg), authors);
     gtk_about_dialog_set_license_type(GTK_ABOUT_DIALOG(dlg), GTK_LICENSE_MIT_X11);
