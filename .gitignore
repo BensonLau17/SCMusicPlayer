@@ -1,0 +1,16 @@
+# 构建产物
+*.o
+scmusic
+build/
+*.deb
+*.tar.gz
+
+# 测试样本
+tests/samples/
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,35 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SCMusic
+Name[zh_CN]=SCMusic 音乐播放器
+GenericName=Audio Player
+GenericName[zh_CN]=音频播放器
+Comment=ScienceLinux 音频播放器（GTK3 + GStreamer + MPRIS）
+Comment[zh_CN]=ScienceLinux 音频播放器
+Exec=scmusic %F
+TryExec=scmusic
+Icon=scmusic
+Terminal=false
+Categories=AudioVideo;Audio;Player;GTK;
+Keywords=music;audio;player;sound;音乐;播放器;音频;
+MimeType=audio/mpeg;audio/mp3;audio/x-mpeg;audio/x-mpegurl;audio/mp4;audio/x-m4a;audio/aac;audio/flac;audio/x-flac;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/x-opus+ogg;audio/x-speex;audio/x-wav;audio/wav;audio/x-ms-wma;audio/x-ms-asf;audio/x-ape;audio/x-musepack;audio/x-mp3;application/x-ogg;audio/x-mpegurl;
+StartupNotify=true
+StartupWMClass=SCMusic
+X-GNOME-UsesNotifications=true
+Actions=PlayPause;Next;Previous;
+
+[Desktop Action PlayPause]
+Name=播放/暂停
+Name[en]=Play/Pause
+Exec=scmusic --play-pause
+
+[Desktop Action Next]
+Name=下一曲
+Name[en]=Next Track
+Exec=scmusic --next
+
+[Desktop Action Previous]
+Name=上一曲
+Name[en]=Previous Track
+Exec=scmusic --previous

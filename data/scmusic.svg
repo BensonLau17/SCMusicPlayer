@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f4e79"/>
+      <stop offset="55%" stop-color="#2e6f9e"/>
+      <stop offset="100%" stop-color="#5a4b8a"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#cfe3f5" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底板 -->
+  <rect x="6" y="6" width="116" height="116" rx="28" ry="28" fill="url(#bg)"/>
+
+  <!-- 唱片 -->
+  <circle cx="64" cy="70" r="34" fill="url(#disc)"/>
+  <circle cx="64" cy="70" r="26" fill="none" stroke="#1f4e79" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="64" cy="70" r="18" fill="none" stroke="#1f4e79" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="64" cy="70" r="7" fill="#1f4e79"/>
+
+  <!-- 音符 -->
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 26 V64"/>
+    <path d="M78 26 L100 20 V58"/>
+  </g>
+  <ellipse cx="70" cy="66" rx="9" ry="7" fill="#ffffff"/>
+  <ellipse cx="92" cy="60" rx="9" ry="7" fill="#ffffff"/>
+
+  <!-- 高光 -->
+  <path d="M18 40 Q64 14 110 40" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round"/>
+</svg>
