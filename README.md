@@ -1,6 +1,6 @@
 # SCMusic
 
-ScienceLinux 的音频播放器。基于 GTK3 与 GStreamer 编写。
+音频播放器。基于 GTK3 与 GStreamer 编写。
 
 ## 技术栈
 
