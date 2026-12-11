@@ -400,6 +400,35 @@ menu_toggle_repeat(GtkCheckMenuItem *item, gpointer data)
     sc_config_save(a->config);
 }
 
+/* 关于对话框：与 SCFileManager、PaperViewer 的「关于」内容保持一致。 */
+static void
+menu_about(GtkWidget *w, gpointer data)
+{
+    ScApp *a = data;
+    GtkWidget *dlg;
+    const char *authors[] = { "刘皓宇 <bensonliu@hnu.edu.cn>", NULL };
+
+    dlg = gtk_about_dialog_new();
+    gtk_about_dialog_set_program_name(GTK_ABOUT_DIALOG(dlg), "SCMusic");
+    gtk_about_dialog_set_version(GTK_ABOUT_DIALOG(dlg), SCM_VERSION);
+    gtk_about_dialog_set_comments(
+        GTK_ABOUT_DIALOG(dlg),
+        _("ScienceLinux 的音频播放器。基于 GTK3 与 GStreamer 编写，"
+          "支持播放列表、媒体库、MPRIS2 与桌面通知。"));
+    gtk_about_dialog_set_authors(GTK_ABOUT_DIALOG(dlg), authors);
+    gtk_about_dialog_set_license_type(GTK_ABOUT_DIALOG(dlg), GTK_LICENSE_MIT_X11);
+    gtk_about_dialog_set_website(
+        GTK_ABOUT_DIALOG(dlg), "https://github.com/BensonLau17/SCMusicPlayer");
+    gtk_about_dialog_set_website_label(GTK_ABOUT_DIALOG(dlg), _("项目主页"));
+    gtk_about_dialog_set_logo_icon_name(GTK_ABOUT_DIALOG(dlg), "scmusic");
+    if (a && a->window)
+        gtk_window_set_transient_for(GTK_WINDOW(dlg), GTK_WINDOW(a->window));
+    gtk_window_set_modal(GTK_WINDOW(dlg), TRUE);
+
+    gtk_dialog_run(GTK_DIALOG(dlg));
+    gtk_widget_destroy(dlg);
+}
+
 static void
 menu_quit(GtkWidget *w, gpointer data)
 {
@@ -445,6 +474,7 @@ build_menubar(ScApp *a, GtkWidget *box)
     GtkWidget *m_file = gtk_menu_new();
     GtkWidget *m_play = gtk_menu_new();
     GtkWidget *m_lib = gtk_menu_new();
+    GtkWidget *m_help = gtk_menu_new();
 
     add_menu_item(m_file, _("_打开文件…"), G_CALLBACK(menu_open_files), a);
     add_menu_item(m_file, _("打开文_件夹…"), G_CALLBACK(menu_open_folder), a);
@@ -478,6 +508,11 @@ build_menubar(ScApp *a, GtkWidget *box)
     GtkWidget *i3 = gtk_menu_item_new_with_mnemonic(_("_媒体库"));
     gtk_menu_item_set_submenu(GTK_MENU_ITEM(i3), m_lib);
     gtk_menu_shell_append(GTK_MENU_SHELL(bar), i3);
+
+    add_menu_item(m_help, _("_关于 SCMusic"), G_CALLBACK(menu_about), a);
+    GtkWidget *i4 = gtk_menu_item_new_with_mnemonic(_("_帮助"));
+    gtk_menu_item_set_submenu(GTK_MENU_ITEM(i4), m_help);
+    gtk_menu_shell_append(GTK_MENU_SHELL(bar), i4);
 
     gtk_box_pack_start(GTK_BOX(box), bar, FALSE, FALSE, 0);
 }

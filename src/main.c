@@ -62,8 +62,6 @@ static const GOptionEntry entries[] = {
     { NULL, 0, 0, 0, NULL, NULL, NULL }
 };
 
-#define SCM_VERSION "1.0.0"
-
 static ScApp *A;      /* 全局应用状态 */
 
 static void save_state(ScApp *a);

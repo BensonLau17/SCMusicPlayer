@@ -61,3 +61,7 @@ scmusic [选项] [文件...]
 | 运行 | `libc6` (>= 2.34)、`libstdc++6`、`libglib2.0-0t64`、`libgtk-3-0t64`、`libgstreamer1.0-0`、`libgstreamer-plugins-base1.0-0`、`libtag2`、`libsqlite3-0`、`libnotify4` |
 | 推荐 | `gstreamer1.0-plugins-good`、`gstreamer1.0-plugins-bad`、`gstreamer1.0-plugins-ugly`、`xfce4-notifyd` |
 | 建议 | `playerctl` |
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。

@@ -12,6 +12,7 @@
 
 G_BEGIN_DECLS
 
+#define SCM_VERSION      "1.0.0"
 #define SCM_APP_ID       "org.sciencelinux.SCMusic"
 #define SCM_MPRIS_NAME   "org.mpris.MediaPlayer2.scmusic"
 #define SCM_MPRIS_PATH   "/org/mpris/MediaPlayer2"
